@@ -11,6 +11,12 @@ use Exception;
 class TaskController extends Controller
 {
     //
+    /**
+     * List all tasks.
+     *
+     * @group Tasks
+     * @response 200 {"status":200,"data":[{"id":1,"title":"Draft project plan","body":"Prepare the project timeline","start_date":"2026-12-06","end_date":"2026-12-10"}]}
+     */
     public function index(){
         try{
             $task= task::all();
@@ -43,6 +49,16 @@ class TaskController extends Controller
         ]);
     }
 
+    /**
+     * Create a task.
+     *
+     * @group Tasks
+     * @bodyParam title string required Task title. Example: Draft project plan
+     * @bodyParam body string required Task details. Example: Prepare the project timeline
+    * @bodyParam start_date string required Start date in YYYY-MM-DD format, today or later. Example: 2026-12-06
+    * @bodyParam end_date string required End date in YYYY-MM-DD format, on or after the start date. Example: 2026-12-10
+     * @response 200 {"status":200,"message":"Your task 'Draft project plan' was successfully created!"}
+     */
     public function post(Request $request){
         $validate = $this->validator($request->all());
         $validateErrors = $validate->errors();
@@ -71,6 +87,17 @@ class TaskController extends Controller
         }
     }
 
+    /**
+     * Update a task.
+     *
+     * @group Tasks
+     * @urlParam id integer required Task ID. Example: 1
+     * @bodyParam title string required Task title. Example: Draft project plan
+     * @bodyParam body string required Task details. Example: Prepare the project timeline
+    * @bodyParam start_date string required Start date in YYYY-MM-DD format, today or later. Example: 2026-12-06
+    * @bodyParam end_date string required End date in YYYY-MM-DD format, on or after the start date. Example: 2026-12-10
+     * @response 200 {"status":200,"message":"Your Task was successfully updated!"}
+     */
     public function update(Request $request, $id){
         //var_dump($request->all());
        $validate = $this->validator($request->all());
@@ -108,6 +135,12 @@ class TaskController extends Controller
 
     }
 
+    /**
+     * Delete a task.
+     *
+     * @group Tasks
+     * @urlParam id integer required Task ID. Example: 1
+     */
     public function delete($id){
         task::delete($id);
 

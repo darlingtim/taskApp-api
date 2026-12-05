@@ -14,3 +14,5 @@
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::view('/api/v1/docs', 'swagger-ui')->name('swagger.docs');
