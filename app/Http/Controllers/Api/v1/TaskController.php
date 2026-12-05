@@ -34,18 +34,24 @@ class TaskController extends Controller
         }
     }
 
-    /*protected function validator(array $data){
-        return  validator::make($data, [
-            'title'=>['required', 'string'],
-            'body'=>['required', 'string'],
-            'start_date'=>['required','date'],
-            'end_date'=>['required', 'date']
+    protected function validator(array $data){
+        return Validator::make($data, [
+            'title'=>'required|string',
+            'body'=>'required|string',
+            'start_date'=>'required|date|after:yesterday',
+            'end_date'=>'required|date|after_or_equal:start_date'
         ]);
-    }*/
+    }
 
     public function post(Request $request){
-        return Date-now();
-        //$this->validator( [$request]);
+        $validate = $this->validator($request->all());
+        $validateErrors = $validate->errors();
+        if($validateErrors->count()>0){
+            return response()->json([
+                'validation_Error'=>$validateErrors
+            ]);
+        }
+
         try{if(task::create([
             'title'=>$request['title'],
             'body'=>$request['body'],
@@ -67,12 +73,7 @@ class TaskController extends Controller
 
     public function update(Request $request, $id){
         //var_dump($request->all());
-       $validate =validator::make($request->all(),[
-            'title'=>'required|string',
-            'body'=>'required|string',
-            'start_date'=>'required|date|after:yesterday',
-            'end_date'=>'required|date|after_or_equal:start_date'
-        ]);//->validate(); 
+       $validate = $this->validator($request->all());
         $validateErrors= $validate->errors();
         //return $validateErrors;
         //var_dump($validateErrors);
